@@ -39,7 +39,18 @@ const style = `<style scoped>
   p {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--gap);
+  }
+
+  p img {
+    margin: 0;
+  }
+
+  @media (width <= 768px) {
+    tr {
+      display: flex;
+      flex-direction: column;
+    }
   }
 </style>`;
 

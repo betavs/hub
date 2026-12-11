@@ -1,0 +1,10 @@
+services:
+  - type: web
+    runtime: static
+    name: betavs
+    repo: https://github.com/betavs/hub.git
+    plan: free
+    region: singapore
+
+    buildCommand: pnpm install --frozen-lockfile && pnpm docs:build
+    staticPublishPath: docs/.vitepress/dist

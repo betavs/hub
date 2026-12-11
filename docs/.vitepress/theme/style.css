@@ -1,144 +1,103 @@
-/**
- * Customize default theme styling by overriding CSS variables:
- * https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
- */
-
-/**
- * Colors
- *
- * Each colors have exact same color scale system with 3 levels of solid
- * colors with different brightness, and 1 soft color.
- *
- * - `XXX-1`: The most solid color used mainly for colored text. It must
- *   satisfy the contrast ratio against when used on top of `XXX-soft`.
- *
- * - `XXX-2`: The color used mainly for hover state of the button.
- *
- * - `XXX-3`: The color for solid background, such as bg color of the button.
- *   It must satisfy the contrast ratio with pure white (#ffffff) text on
- *   top of it.
- *
- * - `XXX-soft`: The color used for subtle background such as custom container
- *   or badges. It must satisfy the contrast ratio when putting `XXX-1` colors
- *   on top of it.
- *
- *   The soft color must be semi transparent alpha channel. This is crucial
- *   because it allows adding multiple "soft" colors on top of each other
- *   to create an accent, such as when having inline code block inside
- *   custom containers.
- *
- * - `default`: The color used purely for subtle indication without any
- *   special meanings attached to it such as bg color for menu hover state.
- *
- * - `brand`: Used for primary brand colors, such as link text, button with
- *   brand theme, etc.
- *
- * - `tip`: Used to indicate useful information. The default theme uses the
- *   brand color for this by default.
- *
- * - `warning`: Used to indicate warning to the users. Used in custom
- *   container, badges, etc.
- *
- * - `danger`: Used to show error, or dangerous message to the users. Used
- *   in custom container, badges, etc.
- * -------------------------------------------------------------------------- */
-
 :root {
-  --vp-c-default-1: var(--vp-c-gray-1);
-  --vp-c-default-2: var(--vp-c-gray-2);
-  --vp-c-default-3: var(--vp-c-gray-3);
-  --vp-c-default-soft: var(--vp-c-gray-soft);
+  --primary: #1d97f1;
+  --gap: 8px;
+  --radius: 4px;
+  --transition: 0.3s ease;
+  --box-shadow: 0 8px 24px rgba(29, 151, 241, 0.18), 0 0 32px rgba(29, 151, 241, 0.12);
 
-  --vp-c-brand-1: var(--vp-c-indigo-1);
-  --vp-c-brand-2: var(--vp-c-indigo-2);
-  --vp-c-brand-3: var(--vp-c-indigo-3);
-  --vp-c-brand-soft: var(--vp-c-indigo-soft);
-
-  --vp-c-tip-1: var(--vp-c-brand-1);
-  --vp-c-tip-2: var(--vp-c-brand-2);
-  --vp-c-tip-3: var(--vp-c-brand-3);
-  --vp-c-tip-soft: var(--vp-c-brand-soft);
-
-  --vp-c-warning-1: var(--vp-c-yellow-1);
-  --vp-c-warning-2: var(--vp-c-yellow-2);
-  --vp-c-warning-3: var(--vp-c-yellow-3);
-  --vp-c-warning-soft: var(--vp-c-yellow-soft);
-
-  --vp-c-danger-1: var(--vp-c-red-1);
-  --vp-c-danger-2: var(--vp-c-red-2);
-  --vp-c-danger-3: var(--vp-c-red-3);
-  --vp-c-danger-soft: var(--vp-c-red-soft);
-}
-
-/**
- * Component: Button
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-button-brand-border: transparent;
-  --vp-button-brand-text: var(--vp-c-white);
-  --vp-button-brand-bg: var(--vp-c-brand-3);
-  --vp-button-brand-hover-border: transparent;
-  --vp-button-brand-hover-text: var(--vp-c-white);
-  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
-  --vp-button-brand-active-border: transparent;
-  --vp-button-brand-active-text: var(--vp-c-white);
-  --vp-button-brand-active-bg: var(--vp-c-brand-1);
-}
-
-/**
- * Component: Home
- * -------------------------------------------------------------------------- */
-
-:root {
+  --vp-nav-logo-height: 2rem;
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(
-    120deg,
-    #bd34fe 30%,
-    #41d1ff
-  );
-
-  --vp-home-hero-image-background-image: linear-gradient(
-    -45deg,
-    #bd34fe 50%,
-    #47caff 50%
-  );
+  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #bd34fe 30%, #41d1ff);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, #bd34fe 50%, #47caff 50%);
   --vp-home-hero-image-filter: blur(44px);
 }
 
-@media (min-width: 640px) {
+.dark {
+  --box-shadow: 0 0 0 1px var(--primary), 0 8px 24px rgba(29, 151, 241, 0.18), 0 0 32px rgba(29, 151, 241, 0.12);
+}
+
+@media (width >= 640px) {
   :root {
     --vp-home-hero-image-filter: blur(56px);
   }
 }
 
-@media (min-width: 960px) {
+@media (width >= 960px) {
   :root {
     --vp-home-hero-image-filter: blur(68px);
   }
 }
 
-/**
- * Component: Custom Block
- * -------------------------------------------------------------------------- */
-
-:root {
-  --vp-custom-block-tip-border: transparent;
-  --vp-custom-block-tip-text: var(--vp-c-text-1);
-  --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
-  --vp-custom-block-tip-code-bg: var(--vp-c-brand-soft);
+:is(h1, h2, h3, h4, h5, h6):has(+ .custom-block) {
+  position: absolute;
+  height: 0;
+  overflow: hidden;
 }
 
-.VPNavBarTitle .VPImage {
-  --vp-nav-logo-height: 36px;
-
-  border-radius: 50%;
+.custom-block.tip {
+  --custom-block-color: var(--vp-c-success-1);
+  --vp-custom-block-tip-bg: var(--vp-c-success-soft);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.941 18c-.297-1.273-1.637-2.314-2.187-3a8 8 0 1 1 12.49.002c-.55.685-1.888 1.726-2.185 2.998H7.94zM16 20v1a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-1h8zm-3-9.995V6l-4.5 6.005H11v4l4.5-6H13z"/></svg>');
 }
 
-/**
- * Component: Algolia
- * -------------------------------------------------------------------------- */
+.custom-block.info {
+  --custom-block-color: var(--vp-c-note-1);
+  --vp-custom-block-info-bg: var(--vp-c-note-soft);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm-1-11v6h2v-6h-2zm0-4v2h2V7h-2z"/></svg>');
+}
 
-.DocSearch {
-  --docsearch-primary-color: var(--vp-c-brand-1) !important;
+.custom-block.note {
+  --custom-block-color: var(--vp-c-text-1);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 22c-.6 0-1-.4-1-1v-3H4c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2h-6.1l-3.7 3.7c-.2.2-.4.3-.7.3zm1-6v3.1l3.1-3.1H20V4H4v12zm6.3-10l-1.4 3H17v4h-4V8.8L14.3 6zm-6 0L8.9 9H11v4H7V8.8L8.3 6z"/></svg>');
+}
+
+.custom-block.danger {
+  --custom-block-color: var(--vp-c-danger-1);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9v8.5a1.5 1.5 0 0 0 2.5 1.06L7 19.5l1.5 1.5a1.5 1.5 0 0 0 2.12 0L12 19.6l1.38 1.4a1.5 1.5 0 0 0 2.12 0l1.5-1.5 1.5 1.06a1.5 1.5 0 0 0 2.5-1.06V11a9 9 0 0 0-9-9zM10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0zm8 0a2 2 0 1 1-4 0 2 2 0 1 1 4 0z"/></svg>');
+}
+
+.custom-block.caution {
+  --custom-block-color: var(--vp-c-danger-1);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2c5.523 0 10 4.477 10 10v3.764a2 2 0 0 1-1.106 1.789L18 19v1a3 3 0 0 1-2.824 2.995L14.95 23a2.5 2.5 0 0 0 .044-.33L15 22.5V22a2 2 0 0 0-1.85-1.995L13 20h-2a2 2 0 0 0-1.995 1.85L9 22v.5c0 .171.017.339.05.5H9a3 3 0 0 1-3-3v-1l-2.894-1.447A2 2 0 0 1 2 15.763V12C2 6.477 6.477 2 12 2zm-4 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg>');
+}
+
+.custom-block.warning {
+  --custom-block-color: var(--vp-c-warning-1);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.507 17.638v-2.237q0-.165-.112-.276t-.265-.112h-2.26q-.153 0-.265.112t-.112.276v2.236q0 .165.112.277t.265.111h2.26q.153 0 .265-.111t.112-.276zm-.024-4.402.212-5.403q0-.141-.118-.224-.153-.13-.282-.13H10.705q-.13 0-.282.13-.118.082-.118.247l.2 5.379q0 .118.118.194t.282.076h2.178q.165 0 .276-.076t.124-.194zM13.319 2.242l9.04 16.573q.412.742-.024 1.483-.2.341-.547.541t-.748.2H2.96q-.4 0-.748-.2t-.547-.541q-.436-.741-.024-1.483L10.68 2.242q.2-.365.553-.577T12 1.453t.765.212.553.577z"/></svg>');
+}
+
+.custom-block.important {
+  --custom-block-color: var(--vp-c-important-1);
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 23a2 2 0 0 1-2-2h4a2 2 0 0 1-2 2zM21 20H3v-1l2-2v-6a7 7 0 0 1 5.5-6.84V3a1.5 1.5 0 0 1 3 0v1.16A7 7 0 0 1 19 11v6l2 2v1zm-10-6v2h2v-2zm0-6v4h2V8z"/></svg>');
+}
+
+.custom-block.details summary::before {
+  --custom-block-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 6.5a1 1 0 0 1 .707.293l6 6a1 1 0 0 1-1.414 1.414L12 8.914l-5.293 5.293a1 1 0 0 1-1.414-1.414l6-6A1 1 0 0 1 12 6.5z"/></svg>');
+
+  transform: rotate(90deg);
+  transition: transform var(--transition);
+}
+
+.custom-block.details[open] > summary:before {
+  transform: rotate(180deg);
+}
+
+.custom-block.details summary,
+.custom-block .custom-block-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--gap);
+  color: var(--custom-block-color, var(--vp-c-text-1));
+}
+
+.custom-block.details summary::before,
+.custom-block .custom-block-title::before {
+  content: '';
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  font-size: 1.25em;
+  background-color: currentColor;
+  mask: var(--custom-block-mask-image) center / 1em no-repeat;
 }

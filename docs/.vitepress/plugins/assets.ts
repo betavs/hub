@@ -9,7 +9,9 @@ export const prefix = (proxy: string, source: string[]) => {
     enforce: 'post',
 
     transform(code: string, id: string) {
-      if (id.includes('node_modules')) return null;
+      if (id.includes('node_modules')) {
+        return null;
+      }
 
       let modified = false;
 
@@ -33,7 +35,9 @@ export const replace = (symbol: string, value: string) => {
     enforce: 'pre',
 
     transform(code: string, id: string) {
-      if (id.includes('node_modules')) return null;
+      if (id.includes('node_modules')) {
+        return null;
+      }
 
       let modified = false;
 

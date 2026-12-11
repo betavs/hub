@@ -7,6 +7,8 @@ next: false
 description: Connecting the world, right here, right now.
 ---
 
+### Disclaimer
+
 ::: warning Disclaimer
 
 - This project is intended solely for technical research, educational, and learning purposes. All node information is obtained from publicly available sources and does not represent the views or positions of the developer.
@@ -33,8 +35,8 @@ description: Connecting the world, right here, right now.
 |  3  | [node](clash://install-config?url=__API__/clash/sub?name=node) |
 |  4  | [subs](clash://install-config?url=__API__/clash/sub?name=subs) |
 
-```
-__API__/clash/sub?url={service_subscribe_link}
+```http
+__API__/clash/sub?url={service_subscribe_link}&lang={zh|en}
 ```
 
 ::: details Enjoy my content? Support my work with a coffee!
@@ -44,6 +46,8 @@ __API__/clash/sub?url={service_subscribe_link}
 Thank you for your support! ❤️
 
 :::
+
+### Usage
 
 ::: tip Usage
 
@@ -69,12 +73,20 @@ Thank you for your support! ❤️
   p {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--gap);
+  }
+
+  p img {
+    margin: 0;
+  }
+
+  [class*="language-"] > span.lang {
+    opacity: 0;
   }
 
   [src$="sponsor-qr.png"] {
     width: 120px;
     height: 120px;
-    border-radius: 4px;
+    border-radius: var(--radius);
   }
 </style>

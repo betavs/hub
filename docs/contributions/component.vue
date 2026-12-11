@@ -43,12 +43,7 @@ const pins = contributions.map((contribution) => {
 <template>
   <ul class="contribution-list">
     <li v-for="pin in pins" :key="pin.url" class="contribution-item">
-      <a
-        class="contribution-link"
-        :href="pin.url"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
+      <a class="contribution-link" :href="pin.url" target="_blank" rel="noopener noreferrer">
         <img v-show="dark" :src="pin.dark" :alt="pin.alt" />
         <img v-show="!dark" :src="pin.light" :alt="pin.alt" />
       </a>
@@ -71,19 +66,33 @@ const pins = contributions.map((contribution) => {
   display: flex;
   margin: 0;
   width: 100%;
-  border-radius: 6px;
-  box-shadow: 0 0 0 1px;
+  aspect-ratio: 20 / 7;
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--vp-c-divider);
   overflow: hidden;
   user-select: none;
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
-@media (min-width: 768px) {
-  .contribution-item {
-    width: 48%;
-  }
+.contribution-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--box-shadow);
 }
 
 .contribution-link {
   padding-right: 20px;
+  width: 100%;
+}
+
+.contribution-link img {
+  margin: 0;
+}
+
+@media (width >= 768px) {
+  .contribution-item {
+    width: calc(50% - 10px);
+  }
 }
 </style>

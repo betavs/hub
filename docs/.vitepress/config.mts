@@ -1,6 +1,6 @@
 import { type ConfigEnv, defineConfig, loadEnv } from 'vitepress';
 
-import { prefix, replace } from './plugins/assets';
+import { prefix, replace } from './plugins/assets.js';
 
 export default (config: ConfigEnv) => {
   const env = loadEnv(config.mode, process.cwd());
@@ -18,15 +18,24 @@ export default (config: ConfigEnv) => {
       'The personal website of betavs, sharing open source projects, software development experiences, and technical insights.',
 
     head: [
+      ['meta', { name: 'theme-color', content: '' }],
       [
         'meta',
         {
           name: 'keywords',
-          content:
-            'betavs, github, programming, engineering, software developer, open source projects',
+          content: 'betavs, github, programming, engineering, software developer, open source projects',
         },
       ],
-      ['link', { rel: 'icon', href: logo }],
+      ['link', { rel: 'icon', href: '/favicon.ico' }],
+      ['link', { rel: 'icon', href: logo, type: 'image/svg+xml' }],
+      [
+        'script',
+        {
+          type: 'module',
+          src: 'https://static.cloudflareinsights.com/beacon.min.js',
+          'data-cf-beacon': '{"token": "fd0df376a1b743f1901b150dd44f3cad"}',
+        },
+      ],
     ],
 
     themeConfig: {
@@ -39,6 +48,10 @@ export default (config: ConfigEnv) => {
         { text: 'Clash', link: '/clash/' },
         { text: 'Contributions', link: '/contributions/' },
       ],
+
+      search: {
+        provider: 'local',
+      },
 
       socialLinks: [{ icon: 'github', link: 'https://github.com/betavs/hub' }],
     },
